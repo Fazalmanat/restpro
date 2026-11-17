@@ -1,0 +1,16 @@
+from django.db import models
+
+# Create your models here.
+class Player(models.Model):
+    name=models.CharField(max_length=50)
+    level=models.IntegerField()
+    party=models.CharField(max_length=50)
+    def __str__(self):
+        return self.name
+    
+class Npc(models.Model):
+    name=models.CharField(max_length=50)
+    region=models.CharField(max_length=50)
+    quest=models.CharField(max_length=50)
+    def __str__(self):
+        return self.name
