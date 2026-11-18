@@ -5,5 +5,5 @@ urlpatterns=[
     path("Player",PlayerListCreateAPIView.as_view()),
     path("Update/<int:pk>",UpdatePlayer.as_view()),
     path("Npcview",NpcAPIView.as_view()),
-    path("NpcView/<int:id>/",NpcAPIView.as_view())
+    path("NpcUpdate/<int:id>/",NpcUpdate.as_view())
 ]

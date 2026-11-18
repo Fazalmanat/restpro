@@ -14,3 +14,9 @@ class Npc(models.Model):
     quest=models.CharField(max_length=50)
     def __str__(self):
         return self.name
+    
+class Boss(models.Model):
+    name=models.CharField(max_length=50)
+    rewards=models.CharField(max_length=50)
+    def __str__(self):
+        return self.name

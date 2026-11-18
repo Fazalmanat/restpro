@@ -10,3 +10,4 @@ class NpcSerializer(serializers.ModelSerializer):
     class Meta:
         model=Npc
         fields='__all__'
+        

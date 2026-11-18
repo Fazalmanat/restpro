@@ -18,6 +18,7 @@ class UpdatePlayer(generics.RetrieveUpdateDestroyAPIView):
     serializer_class=PlayerSerializer
     
 class NpcAPIView(APIView):
+    
     def get(self,request):
         npc=Npc.objects.all()
         serializer=NpcSerializer(npc,many=True)
@@ -29,11 +30,22 @@ class NpcAPIView(APIView):
             serializer.save()
             return Response(serializer.data,status.HTTP_201_CREATED)
         return Response(serializer.errors,status.HTTP_400_BAD_REQUEST)
+class NpcUpdate(APIView):
     
-    def put(self,request,**kwargs):
-        npc=Npc.objects.get(id=kwargs.get("id"))
-        serializer=NpcSerializer(npc,request.data)
+    def get(self,request,id):
+            npc=Npc.objects.get(id=id)
+            serializer=NpcSerializer(npc)
+            return Response(serializer.data)
+            
+    def put(self,request,id):
+        npc=Npc.objects.get(id=id)
+        serializer=NpcSerializer(npc,data=request.data,partial=True)
         if serializer.is_valid():
             serializer.save()
             return Response(serializer.data)
         return Response(serializer.errors,status=status.HTTP_400_BAD_REQUEST)
+    
+    def delete(self,request,id):
+        npc=Npc.objects.get(id=id)
+        npc.delete()
+        return Response({"message":f"npc no.{id} dead"})
