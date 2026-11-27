@@ -8,5 +8,7 @@ urlpatterns=[
     path("NpcUpdate/<int:id>/",NpcUpdate.as_view()),
     path("BossView",BossApiView.as_view()),
     path("BossUpdate/<str:uuid>",BossUpdate.as_view()),
-    path("AdminReg",AdminRegisterAPIView.as_view())
+    path("AdminReg",AdminRegisterAPIView.as_view()),
+    path("StaffReg",StaffRegisterAPIView.as_view()),
+    path("UserReg",UserRegisterAPIView.as_view())
 ]

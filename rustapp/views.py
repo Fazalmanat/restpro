@@ -85,9 +85,57 @@ class AdminRegisterAPIView(APIView):
     def post(self,request):
         serializer=UserSerializer(data=request.data)
         if serializer.is_valid():
+            username=serializer.validated_data['username']
+            email=serializer.validated_data['email']
+            if User.objects.filter(username=username).exists():
+                return Response({'message':f'username {username} already exists'},status=status.HTTP_400_BAD_REQUEST)
+            if User.objects.filter(email=email).exists():
+                return Response({'message':f'Email {email} already exists'},status=status.HTTP_400_BAD_REQUEST)
+            
             User.objects.create_superuser(
-                username=serializer.validated_data['username'],
-                email=serializer.validated_data['email'],
+                username=username,
+                email=email,
+                password=serializer.validated_data['password']
+            )
+            
+            return Response({'message':'created'},status=status.HTTP_201_CREATED)
+        return Response(serializer.errors,status=status.HTTP_400_BAD_REQUEST)
+
+class StaffRegisterAPIView(APIView):
+    def post(self,request):
+        serializer=UserSerializer(data=request.data)
+        if serializer.is_valid():
+            username=serializer.validated_data['username']
+            email=serializer.validated_data['email']
+            if User.objects.filter(username=username).exists():
+                return Response({'message':f'username {username} already exists'},status=status.HTTP_400_BAD_REQUEST)
+            if User.objects.filter(email=email).exists():
+                return Response({'message':f'Email {email} already exists'},status=status.HTTP_400_BAD_REQUEST)
+            
+            User.objects.create_user(
+                username=username,
+                email=email,
+                password=serializer.validated_data['password'],
+                is_staff=True
+            )
+            
+            return Response({'message':'created'},status=status.HTTP_201_CREATED)
+        return Response(serializer.errors,status=status.HTTP_400_BAD_REQUEST)
+
+class UserRegisterAPIView(APIView):
+    def post(self,request):
+        serializer=UserSerializer(data=request.data)
+        if serializer.is_valid():
+            username=serializer.validated_data['username']
+            email=serializer.validated_data['email']
+            if User.objects.filter(username=username).exists():
+                return Response({'message':f'username {username} already exists'},status=status.HTTP_400_BAD_REQUEST)
+            if User.objects.filter(email=email).exists():
+                return Response({'message':f'Email {email} already exists'},status=status.HTTP_400_BAD_REQUEST)
+            
+            User.objects.create_user(
+                username=username,
+                email=email,
                 password=serializer.validated_data['password']
             )
             
