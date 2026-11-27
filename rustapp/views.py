@@ -6,6 +6,7 @@ from .serializers import *
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
+from django.contrib.auth.models import User
 
 
 # Create your views here.
@@ -49,3 +50,46 @@ class NpcUpdate(APIView):
         npc=Npc.objects.get(id=id)
         npc.delete()
         return Response({"message":f"npc no.{id} dead"})
+
+class BossApiView(APIView):
+    def get(self,request):
+        boss=Boss.objects.all()
+        serializer=BossSerializer(boss,many=True)
+        return Response(serializer.data)
+    def post(self,request):
+        serializer=BossSerializer(data=request.data)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data,status=status.HTTP_201_CREATED)
+        return Response(serializer.errors,status=status.HTTP_400_BAD_REQUEST)
+    
+class BossUpdate(APIView):
+    def get(self,request,uuid):
+        boss=Boss.objects.get(uuid=uuid)
+        serializer=BossSerializer(boss)
+        return Response(serializer.data)
+    def put(self,request,uuid):
+        boss=Boss.objects.get(uuid=uuid)
+        serializer=BossSerializer(boss,data=request.data,partial=True)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data)
+        return Response(serializer.errors,status=status.HTTP_400_BAD_REQUEST)
+    def delete(self,request,uuid):
+        boss=Boss.objects.get(uuid=uuid)
+        name=boss.name
+        boss.delete()
+        return Response({"message":f"{name} is defeated"})
+
+class AdminRegisterAPIView(APIView):
+    def post(self,request):
+        serializer=UserSerializer(data=request.data)
+        if serializer.is_valid():
+            User.objects.create_superuser(
+                username=serializer.validated_data['username'],
+                email=serializer.validated_data['email'],
+                password=serializer.validated_data['password']
+            )
+            
+            return Response({'message':'created'},status=status.HTTP_201_CREATED)
+        return Response(serializer.errors,status=status.HTTP_400_BAD_REQUEST)

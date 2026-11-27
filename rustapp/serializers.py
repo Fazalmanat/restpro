@@ -11,3 +11,12 @@ class NpcSerializer(serializers.ModelSerializer):
         model=Npc
         fields='__all__'
         
+class BossSerializer(serializers.ModelSerializer):
+    class Meta:
+        model=Boss
+        fields='__all__'
+        
+class UserSerializer(serializers.Serializer):
+    username=serializers.CharField()
+    email=serializers.CharField()
+    password=serializers.CharField(write_only=True,min_length=8)
