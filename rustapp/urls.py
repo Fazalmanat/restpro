@@ -10,5 +10,9 @@ urlpatterns=[
     path("BossUpdate/<str:uuid>",BossUpdate.as_view()),
     path("AdminReg",AdminRegisterAPIView.as_view()),
     path("StaffReg",StaffRegisterAPIView.as_view()),
-    path("UserReg",UserRegisterAPIView.as_view())
+    path("UserReg",UserRegisterAPIView.as_view()),
+    path("Adminlogin",AdminLoginAPIView.as_view()),
+    path("AdminDash",AdminDashboardAPIView.as_view()),
+    path("Stafflogin",StaffLoginAPIView.as_view()),
+    path("StaffDash",StaffDashboardAPIView.as_view())
 ]
