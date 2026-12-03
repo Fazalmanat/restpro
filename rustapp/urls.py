@@ -14,5 +14,7 @@ urlpatterns=[
     path("Adminlogin",AdminLoginAPIView.as_view()),
     path("AdminDash",AdminDashboardAPIView.as_view()),
     path("Stafflogin",StaffLoginAPIView.as_view()),
-    path("StaffDash",StaffDashboardAPIView.as_view())
+    path("StaffDash",StaffDashboardAPIView.as_view()),
+    path("Userlogin",UserLoginAPIView.as_view()),
+    path("UserDash",UserDashboardAPIView.as_view())
 ]

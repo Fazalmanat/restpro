@@ -194,6 +194,33 @@ class StaffLoginAPIView(APIView):
             'message':'invalid'
         },
         status = status.HTTP_401_UNAUTHORIZED)
+
+class UserLoginAPIView(APIView):
+    def post(self, request):
+        username = request.data.get("username")
+        password = request.data.get("password")
+
+        user =  authenticate(
+            username = username,
+            password = password
+        )
+
+        if user and not user.is_superuser and not user.is_staff:
+        
+            refresh = RefreshToken.for_user(user)
+
+            return Response({
+                'message':'User login successfull',
+                'refresh': str(refresh),
+                'access':str(refresh.access_token)
+            })
+
+        return Response({
+            'message':'invalid'
+        },
+        status = status.HTTP_401_UNAUTHORIZED)
+
+
 class AdminDashboardAPIView(APIView):
     permission_classes = [IsAuthenticated,IsAdmin]
 
@@ -205,14 +232,21 @@ class AdminDashboardAPIView(APIView):
         
 
 class StaffDashboardAPIView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsAuthenticated,IsStaff]
 
     def get(self, request):
-        if not request.user.is_superuser and request.user.is_staff:
+        
             return Response({
                 'message':'welcome staff',
                 'username':request.user.username
             })
-        return Response({
-            'message':'access denied'
-        })
+
+class UserDashboardAPIView(APIView):
+    permission_classes = [IsAuthenticated,IsUser]
+
+    def get(self, request):
+        
+            return Response({
+                'message':'welcome user',
+                'username':request.user.username
+            })
